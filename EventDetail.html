@@ -17,8 +17,9 @@ main>*{flex-shrink:0}
 
 <style>html,body{height:100%}
 body{margin:0;background:#E8E4DA;display:flex;align-items:center;justify-content:center;min-height:100vh}
-#app>div{border-radius:40px;box-shadow:0 30px 80px rgba(22,32,27,.25),0 0 0 10px #16201B}
-@media (max-width:520px){body{display:block;background:#F7F5F0}#app>div{width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0;box-shadow:none}}
+body:not(.wide) #app{padding:24px 0}
+body:not(.wide) #app>div{height:min(844px, calc(100vh - 48px))!important;height:min(844px, calc(100dvh - 48px))!important;border-radius:40px;box-shadow:0 30px 80px rgba(22,32,27,.25),0 0 0 10px #16201B}
+@media (max-width:520px){body{display:block;background:#F7F5F0}body:not(.wide) #app{padding:0}body:not(.wide) #app>div{width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0;box-shadow:none}}
 .wide #app>div{border-radius:16px;box-shadow:0 20px 60px rgba(22,32,27,.15)}
 @media (max-width:1160px){.wide{display:block;overflow:auto}}</style>
 </head>
