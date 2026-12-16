@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Event interests</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F6B45}a:hover{color:#0A4F33}
+input,select,textarea,button{font-family:inherit}
+main>*{flex-shrink:0}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+</style>
+
+<style>html,body{height:100%}
+body{margin:0;background:#E8E4DA;display:flex;align-items:center;justify-content:center;min-height:100vh}
+#app>div{border-radius:40px;box-shadow:0 30px 80px rgba(22,32,27,.25),0 0 0 10px #16201B}
+@media (max-width:520px){body{display:block;background:#F7F5F0}#app>div{width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0;box-shadow:none}}
+.wide #app>div{border-radius:16px;box-shadow:0 20px 60px rgba(22,32,27,.15)}
+@media (max-width:1160px){.wide{display:block;overflow:auto}}</style>
+</head>
+<body>
+<template id="tpl">
+
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F5F0; display: flex; flex-direction: column; overflow: hidden; font-family: 'Inter', 'Readex Pro', system-ui, sans-serif; color: #16201B">
+<main style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 24px; padding: 20px 20px 28px">
+<header style="display: flex; align-items: center; gap: 12px">
+<a href="Profile.html" aria-label="Back" style="position: relative; width: 44px; height: 44px; flex: none; border-radius: 999px; border: 1px solid #E4E1D9; background: #FFFFFF; color: #16201B; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
+<h1 style="flex: 1; margin: 0; font-size: 20px; font-weight: 600">Your interests</h1>
+
+</header>
+<p style="margin: -8px 0 0; font-size: 15px; line-height: 1.55; color: #59635D">Pick what you enjoy and we’ll suggest events for you on Home.</p>
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Topics</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{ topics }}" as="item" hint-placeholder-count="9">
+<button type="button" aria-pressed="{{ item.pressed }}" onClick="{{ item.pick }}" style="display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid {{ item.bd }}; background: {{ item.bg }}; color: {{ item.fg }}; font-size: 14px; font-weight: 500; cursor: pointer">
+<sc-if value="{{ item.on }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></sc-if>{{ item.label }}
+</button>
+</sc-for>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">When are you free?</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{ times }}" as="item" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{ item.pressed }}" onClick="{{ item.pick }}" style="display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid {{ item.bd }}; background: {{ item.bg }}; color: {{ item.fg }}; font-size: 14px; font-weight: 500; cursor: pointer">
+<sc-if value="{{ item.on }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></sc-if>{{ item.label }}
+</button>
+</sc-for>
+</div>
+</section>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="iloc" style="font-size: 13px; font-weight: 500">Preferred area</label>
+<select id="iloc" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; border: 1px solid #E4E1D9; border-radius: 12px; background: #FFFFFF; font-size: 15px; color: #16201B"><option>Amman</option><option>Irbid</option><option>Zarqa</option><option>Aqaba</option><option>Anywhere in Jordan</option></select>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<a href="Main.html" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 22px; width: 100%; box-sizing: border-box; border: 0; border-radius: 14px; background: #0F6B45; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none; cursor: pointer">Save interests</a>
+<span style="font-size: 13px; color: #59635D; text-align: center">{{ count }} selected</span>
+</div>
+</main>
+
+</div>
+</template>
+<div id="app"></div>
+<script type="text/plain" id="logic">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { on: { 'Sports & fitness': true, 'Health & nutrition': true, 'Education': true, 'Weekends': true, 'Mornings': true } };
+  }
+  renderVals() {
+    const on = this.state.on || {};
+    const make = (label) => {
+      const sel = !!on[label];
+      return {
+        label, on: sel, pressed: sel ? 'true' : 'false',
+        bg: sel ? '#0F6B45' : '#FFFFFF', fg: sel ? '#FFFFFF' : '#16201B', bd: sel ? '#0F6B45' : '#E4E1D9',
+        pick: () => this.setState({ on: { ...on, [label]: !sel } })
+      };
+    };
+    const topicNames = ['Sports & fitness', 'Health & nutrition', 'Education', 'Volunteering', 'Arts & culture', 'Family & kids', 'Environment', 'Youth', 'Wellbeing'];
+    const timeNames = ['Weekdays', 'Weekends', 'Mornings', 'Evenings'];
+    const count = topicNames.filter((t) => on[t]).length;
+    return { topics: topicNames.map(make), times: timeNames.map(make), count };
+  }
+}
+</script>
+<script>
+(function(){
+var TPL=document.getElementById('tpl'), APP=document.getElementById('app'), comp;
+function look(scope,path){path=path.trim();if(path==='true')return true;if(path==='false')return false;if(/^-?\d+(\.\d+)?$/.test(path))return +path;
+ var parts=path.split('.'),v=scope;for(var i=0;i<parts.length;i++){if(v==null)return undefined;v=v[parts[i]];}return v;}
+var WHOLE=/^\s*\{\{([^}]+)\}\}\s*$/, ANY=/\{\{([^}]+)\}\}/g;
+function interp(str,scope){return str.replace(ANY,function(_,p){var v=look(scope,p);return v==null?'':String(v);});}
+function walk(node,scope){
+ var kids=Array.prototype.slice.call(node.childNodes);
+ kids.forEach(function(n){
+  if(n.nodeType===3){ if(n.nodeValue.indexOf('{{')>=0) n.nodeValue=interp(n.nodeValue,scope); return; }
+  if(n.nodeType!==1) return;
+  var tag=n.tagName.toLowerCase();
+  if(tag==='sc-for'){
+   var list=look(scope,n.getAttribute('list').replace(/[{}]/g,''))||[], as=n.getAttribute('as')||'item', frag=document.createDocumentFragment();
+   list.forEach(function(it,i){var s=Object.create(scope);s[as]=it;s.$index=i;var holder=document.createElement('div');
+     Array.prototype.forEach.call(n.childNodes,function(c){holder.appendChild(c.cloneNode(true));});walk(holder,s);
+     while(holder.firstChild)frag.appendChild(holder.firstChild);});
+   n.parentNode.replaceChild(frag,n); return; }
+  if(tag==='sc-if'){
+   var ok=look(scope,n.getAttribute('value').replace(/[{}]/g,''));
+   if(ok){walk(n,scope);var f=document.createDocumentFragment();while(n.firstChild)f.appendChild(n.firstChild);n.parentNode.replaceChild(f,n);} else n.parentNode.removeChild(n);
+   return; }
+  Array.prototype.slice.call(n.attributes).forEach(function(a){
+   if(a.value.indexOf('{{')<0) return;
+   var m=a.value.match(WHOLE);
+   if(a.name.indexOf('on')===0){var fn=m&&look(scope,m[1]);n.removeAttribute(a.name);if(typeof fn==='function')n.addEventListener(a.name.slice(2).toLowerCase(),function(e){e.preventDefault();fn(e);});return;}
+   n.setAttribute(a.name, m? (function(v){return v==null?'':String(v);})(look(scope,m[1])) : interp(a.value,scope));
+  });
+  walk(n,scope);
+ });
+}
+function render(){
+ var scrolls=Array.prototype.map.call(APP.querySelectorAll('main'),function(m){return m.scrollTop;});
+ var holder=document.createElement('div'); holder.appendChild(TPL.content.cloneNode(true));
+ walk(holder, comp?comp.renderVals():{});
+ holder.querySelectorAll('[data-src]').forEach(function(i){i.setAttribute('src',i.getAttribute('data-src'));i.removeAttribute('data-src');});
+ APP.innerHTML=''; while(holder.firstChild)APP.appendChild(holder.firstChild);
+ Array.prototype.forEach.call(APP.querySelectorAll('main'),function(m,i){m.scrollTop=scrolls[i]||0;});
+ APP.querySelectorAll('a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();});});
+}
+window.DCLogic=function(props){this.props=props||{};this.state={};};
+DCLogic.prototype.setState=function(o){Object.assign(this.state,typeof o==='function'?o(this.state):o);render();};
+DCLogic.prototype.forceUpdate=render;
+var C=new Function('DCLogic', document.getElementById('logic').textContent+';return Component;')(DCLogic);
+comp=new C({}); render();
+})();
+</script>
+</body>
+</html>
