@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-a{color:#0F6B45}a:hover{color:#0A4F33}
+a{color:#1F2E57}a:hover{color:#141F3D}
 input,select,textarea,button{font-family:inherit}
 main>*{flex-shrink:0}
 *{scrollbar-width:none}*::-webkit-scrollbar{display:none}
@@ -18,22 +18,22 @@ main>*{flex-shrink:0}
 <style>html,body{height:100%}
 body{margin:0;background:#E8E4DA;display:flex;align-items:center;justify-content:center;min-height:100vh}
 body:not(.wide) #app{flex:none;visibility:hidden}
-body:not(.wide) #app>div{transform-origin:top left;border-radius:48px;box-shadow:0 30px 80px rgba(22,32,27,.25),0 0 0 12px #16201B}
-@media (max-width:520px){body{display:block;background:#F7F5F0}body:not(.wide) #app{width:auto!important;height:auto!important}body:not(.wide) #app>div{transform:none!important;width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0;box-shadow:none}}
+body:not(.wide) #app>div{transform-origin:top left;border-radius:48px;box-shadow:0 30px 80px rgba(20,27,45,.25),0 0 0 12px #141B2D}
+@media (max-width:520px){body{display:block;background:#F4F1EA}body:not(.wide) #app{width:auto!important;height:auto!important}body:not(.wide) #app>div{transform:none!important;width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0;box-shadow:none}}
 .wide #app>div{border-radius:16px;box-shadow:0 20px 60px rgba(22,32,27,.15)}
 @media (max-width:1160px){.wide{display:block;overflow:auto}}</style>
 </head>
 <body>
 <template id="tpl">
 
-<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F5F0; display: flex; flex-direction: column; overflow: hidden; font-family: 'Inter', 'Readex Pro', system-ui, sans-serif; color: #16201B">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F1EA; display: flex; flex-direction: column; overflow: hidden; font-family: 'Inter', 'Readex Pro', system-ui, sans-serif; color: #141B2D">
 <main style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 24px; padding: 20px 20px 28px">
 <header style="display: flex; align-items: center; gap: 12px">
-<a href="Profile.html?v=202612161533" aria-label="Back" style="position: relative; width: 44px; height: 44px; flex: none; border-radius: 999px; border: 1px solid #E4E1D9; background: #FFFFFF; color: #16201B; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
+<a href="Profile.html?v=202612161546" aria-label="Back" style="position: relative; width: 44px; height: 44px; flex: none; border-radius: 999px; border: 1px solid #E2DDD1; background: #FFFFFF; color: #141B2D; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
 <h1 style="flex: 1; margin: 0; font-size: 20px; font-weight: 600">Your interests</h1>
 
 </header>
-<p style="margin: -8px 0 0; font-size: 15px; line-height: 1.55; color: #59635D">Pick what you enjoy and we’ll suggest events for you on Home.</p>
+<p style="margin: -8px 0 0; font-size: 15px; line-height: 1.55; color: #5B6275">Pick what you enjoy and we’ll suggest events for you on Home.</p>
 <section style="display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-size: 16px; font-weight: 600">Topics</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
@@ -56,11 +56,11 @@ body:not(.wide) #app>div{transform-origin:top left;border-radius:48px;box-shadow
 </section>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <label for="iloc" style="font-size: 13px; font-weight: 500">Preferred area</label>
-<select id="iloc" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; border: 1px solid #E4E1D9; border-radius: 12px; background: #FFFFFF; font-size: 15px; color: #16201B"><option>Amman</option><option>Irbid</option><option>Zarqa</option><option>Aqaba</option><option>Anywhere in Jordan</option></select>
+<select id="iloc" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; border: 1px solid #E2DDD1; border-radius: 12px; background: #FFFFFF; font-size: 15px; color: #141B2D"><option>Amman</option><option>Irbid</option><option>Zarqa</option><option>Aqaba</option><option>Anywhere in Jordan</option></select>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
-<a href="Main.html?v=202612161533" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 22px; width: 100%; box-sizing: border-box; border: 0; border-radius: 14px; background: #0F6B45; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none; cursor: pointer">Save interests</a>
-<span style="font-size: 13px; color: #59635D; text-align: center">{{ count }} selected</span>
+<a href="Main.html?v=202612161546" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 22px; width: 100%; box-sizing: border-box; border: 0; border-radius: 14px; background: #1F2E57; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none; cursor: pointer">Save interests</a>
+<span style="font-size: 13px; color: #5B6275; text-align: center">{{ count }} selected</span>
 </div>
 </main>
 
@@ -79,7 +79,7 @@ class Component extends DCLogic {
       const sel = !!on[label];
       return {
         label, on: sel, pressed: sel ? 'true' : 'false',
-        bg: sel ? '#0F6B45' : '#FFFFFF', fg: sel ? '#FFFFFF' : '#16201B', bd: sel ? '#0F6B45' : '#E4E1D9',
+        bg: sel ? '#1F2E57' : '#FFFFFF', fg: sel ? '#FFFFFF' : '#141B2D', bd: sel ? '#1F2E57' : '#E2DDD1',
         pick: () => this.setState({ on: { ...on, [label]: !sel } })
       };
     };
