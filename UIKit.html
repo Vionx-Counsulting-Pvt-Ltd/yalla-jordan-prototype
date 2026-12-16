@@ -17,7 +17,7 @@ main>*{flex-shrink:0}
 
 <style>html,body{height:100%}
 body{margin:0;background:#E8E4DA;display:flex;align-items:center;justify-content:center;min-height:100vh}
-body:not(.wide) #app{flex:none}
+body:not(.wide) #app{flex:none;visibility:hidden}
 body:not(.wide) #app>div{transform-origin:top left;border-radius:48px;box-shadow:0 30px 80px rgba(22,32,27,.25),0 0 0 12px #16201B}
 @media (max-width:520px){body{display:block;background:#F7F5F0}body:not(.wide) #app{width:auto!important;height:auto!important}body:not(.wide) #app>div{transform:none!important;width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0;box-shadow:none}}
 .wide #app>div{border-radius:16px;box-shadow:0 20px 60px rgba(22,32,27,.15)}
@@ -113,13 +113,14 @@ function render(){
  APP.querySelectorAll('a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();});});
 }
 function fit(){
+ APP.style.visibility='visible';
  if(document.body.classList.contains('wide'))return;
  var el=APP.firstElementChild; if(!el)return;
  if(innerWidth<=520){el.style.transform='';APP.style.width='';APP.style.height='';return;}
  var W=390,H=844,pad=28, sc=Math.min(1,(innerHeight-pad*2)/H,(innerWidth-pad*2)/W);
  el.style.transform='scale('+sc+')'; APP.style.width=(W*sc)+'px'; APP.style.height=(H*sc)+'px';
 }
-window.addEventListener('resize',fit);
+window.addEventListener('resize',fit);window.addEventListener('pageshow',fit);
 window.DCLogic=function(props){this.props=props||{};this.state={};};
 DCLogic.prototype.setState=function(o){Object.assign(this.state,typeof o==='function'?o(this.state):o);render();};
 DCLogic.prototype.forceUpdate=render;
