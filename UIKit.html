@@ -24,23 +24,19 @@ body:not(.wide) #app>div{transform-origin:top left;border-radius:48px;box-shadow
 @media (max-width:1160px){.wide{display:block;overflow:auto}}</style>
 <script>
 (function(){
+ var AR=['Login','Events','EventDetail','Register','Notifications','Supporter','Subscribe','About','Profile','EditProfile','Interests'];
  var page=(location.pathname.split('/').pop()||'').replace('.html','');
  function get(){try{return localStorage.getItem('yj-lang')}catch(e){return null}}
  function set(v){try{localStorage.setItem('yj-lang',v)}catch(e){}}
  function check(){
   var q=new URLSearchParams(location.search).get('lang'); if(q)set(q);
-  if(page==='HomeArabic')set('ar');
-  if(page==='Main'&&get()==='ar') location.replace('HomeArabic.html'+location.search.replace(/([?&])lang=\w+/,''));
+  var isAr=page==='HomeArabic'||/Ar$/.test(page);
+  if(isAr){set('ar');return;}
+  if(get()!=='ar')return;
+  var target=page==='Main'?'HomeArabic':(AR.indexOf(page)>=0?page+'Ar':null);
+  if(target)location.replace(target+'.html'+location.search.replace(/([?&])lang=\w+/,''));
  }
  check(); window.addEventListener('pageshow',function(e){if(e.persisted)check();});
- window.yjLang=function(root){
-  if(get()!=='ar')return;
-  root.querySelectorAll('a[href^="HomeArabic.html"]').forEach(function(a){
-   if(a.textContent.indexOf('Language')<0)return;
-   a.setAttribute('href','Main.html?v=202612171253&lang=en');
-   a.querySelectorAll('span,div').forEach(function(el){if(el.children.length===0&&el.textContent.trim()==='English')el.textContent='العربية';});
-  });
- };
 })();
 </script>
 </head>
@@ -130,7 +126,6 @@ function render(){
  holder.querySelectorAll('[data-src]').forEach(function(i){i.setAttribute('src',i.getAttribute('data-src'));i.removeAttribute('data-src');});
  APP.innerHTML=''; while(holder.firstChild)APP.appendChild(holder.firstChild);
  Array.prototype.forEach.call(APP.querySelectorAll('main'),function(m,i){m.scrollTop=scrolls[i]||0;});
- if(window.yjLang)yjLang(APP);
  fit();
  APP.querySelectorAll('a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();});});
 }

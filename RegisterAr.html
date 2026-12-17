@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>يلا الأردن · التسجيل في الفعالية</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F2E57}a:hover{color:#141F3D}
+input,select,textarea,button{font-family:inherit}
+main>*{flex-shrink:0}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+</style>
+
+<style>html,body{height:100%}
+body{margin:0;background:#E8E4DA;display:flex;align-items:center;justify-content:center;min-height:100vh}
+body:not(.wide) #app{flex:none;visibility:hidden}
+body:not(.wide) #app>div{transform-origin:top left;border-radius:48px;box-shadow:0 30px 80px rgba(20,27,45,.25),0 0 0 12px #141B2D}
+@media (max-width:520px){body{display:block;background:#F4F1EA}body:not(.wide) #app{width:auto!important;height:auto!important}body:not(.wide) #app>div{transform:none!important;width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0;box-shadow:none}}
+.wide #app>div{border-radius:16px;box-shadow:0 20px 60px rgba(22,32,27,.15)}
+@media (max-width:1160px){.wide{display:block;overflow:auto}}</style>
+<script>
+(function(){
+ var AR=['Login','Events','EventDetail','Register','Notifications','Supporter','Subscribe','About','Profile','EditProfile','Interests'];
+ var page=(location.pathname.split('/').pop()||'').replace('.html','');
+ function get(){try{return localStorage.getItem('yj-lang')}catch(e){return null}}
+ function set(v){try{localStorage.setItem('yj-lang',v)}catch(e){}}
+ function check(){
+  var q=new URLSearchParams(location.search).get('lang'); if(q)set(q);
+  var isAr=page==='HomeArabic'||/Ar$/.test(page);
+  if(isAr){set('ar');return;}
+  if(get()!=='ar')return;
+  var target=page==='Main'?'HomeArabic':(AR.indexOf(page)>=0?page+'Ar':null);
+  if(target)location.replace(target+'.html'+location.search.replace(/([?&])lang=\w+/,''));
+ }
+ check(); window.addEventListener('pageshow',function(e){if(e.persisted)check();});
+})();
+</script>
+</head>
+<body>
+<template id="tpl">
+
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F1EA; display: flex; flex-direction: column; overflow: hidden; font-family: 'Inter', 'Readex Pro', system-ui, sans-serif; color: #141B2D">
+<main style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 24px; padding: 20px 20px 28px">
+<header style="display: flex; align-items: center; gap: 12px">
+<a href="EventDetailAr.html?v=202612171259" aria-label="رجوع" style="position: relative; width: 44px; height: 44px; flex: none; border-radius: 999px; border: 1px solid #E2DDD1; background: #FFFFFF; color: #141B2D; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+<h1 style="flex: 1; margin: 0; font-size: 20px; font-weight: 600">سجّل</h1>
+
+</header>
+<sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
+<form style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; gap: 12px; align-items: center; padding: 12px; background: #FFFFFF; border: 1px solid #E2DDD1; border-radius: 16px">
+<img src="images/run.jpg" alt="" style="width: 56px; height: 56px; flex: none; border-radius: 10px; object-fit: cover; display: block; background: #E7E2D6">
+<span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; font-weight: 600">جري الصباح المجتمعي</span><span style="font-size: 12px; color: #5B6275">السبت ١٩ كانون الأول · ٧:٠٠ ص · عمّان</span></span>
+</div>
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px">
+<legend style="padding: 0; margin-bottom: 14px; font-size: 16px; font-weight: 600">بياناتك</legend>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="rname" style="font-size: 13px; font-weight: 500">الاسم الكامل</label>
+<div style="position: relative"><input id="rname" type="text" value="لينا حداد" placeholder="اسمك الكامل" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; border: 1px solid #E2DDD1; border-radius: 12px; background: #FFFFFF; font-size: 15px; color: #141B2D"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="rphone" style="font-size: 13px; font-weight: 500">رقم الهاتف</label>
+<div style="position: relative"><span style="position: absolute; right: 14px; top: 13px; color: #5B6275; display: flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span><input id="rphone" type="tel" value="+962 7X XXX XXXX" placeholder="+962" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 44px 0 14px; border: 1px solid #E2DDD1; border-radius: 12px; background: #FFFFFF; font-size: 15px; color: #141B2D"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="remail" style="font-size: 13px; font-weight: 500">البريد الإلكتروني</label>
+<div style="position: relative"><span style="position: absolute; right: 14px; top: 13px; color: #5B6275; display: flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><input id="remail" type="email" value="lina@example.com" placeholder="name@example.com" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 44px 0 14px; border: 1px solid #E2DDD1; border-radius: 12px; background: #FFFFFF; font-size: 15px; color: #141B2D"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="rage" style="font-size: 13px; font-weight: 500">الفئة العمرية</label>
+<select id="rage" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; border: 1px solid #E2DDD1; border-radius: 12px; background: #FFFFFF; font-size: 15px; color: #141B2D"><option>٢٥–٣٤</option><option>أقل من ١٨</option><option>١٨–٢٤</option><option>٣٥–٤٤</option><option>٤٥+</option></select>
+</div>
+</fieldset>
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="padding: 0; margin-bottom: 10px; font-size: 16px; font-weight: 600">التفضيلات</legend>
+<label style="display: flex; gap: 12px; align-items: center; padding: 14px; border: 1.5px solid #1F2E57; border-radius: 14px; background: #FFFFFF;  cursor: pointer">
+<input type="radio" name="dist" value="5" checked style="width: 20px; height: 20px; margin: 0; accent-color: #1F2E57">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500; color: #141B2D">جري ٥ كم</span><span style="font-size: 12px; color: #5B6275">لمن يمارس الجري بانتظام</span></span>
+</label>
+<label style="display: flex; gap: 12px; align-items: center; padding: 14px; border: 1.5px solid #E2DDD1; border-radius: 14px; background: #FFFFFF;  cursor: pointer">
+<input type="radio" name="dist" value="3" style="width: 20px; height: 20px; margin: 0; accent-color: #1F2E57">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500; color: #141B2D">مشي ٣ كم</span><span style="font-size: 12px; color: #5B6275">وتيرة سهلة، مناسب للعائلات</span></span>
+</label>
+<div style="display: flex; flex-direction: column; gap: 6px; margin-top: 4px">
+<label for="rnotes" style="font-size: 13px; font-weight: 500">هل هناك ما يجب أن نعرفه؟ (اختياري)</label>
+<textarea id="rnotes" rows="3" placeholder="ملاحظات صحية، احتياجات الوصول…" style="box-sizing: border-box; width: 100%; padding: 12px 14px; border: 1px solid #E2DDD1; border-radius: 12px; background: #FFFFFF; font-size: 15px; color: #141B2D; resize: none"></textarea>
+</div>
+</fieldset>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 14px; min-height: 44px"><input type="checkbox" checked style="width: 20px; height: 20px; margin: 0; accent-color: #1F2E57">احفظ هذه البيانات للمرة القادمة</label>
+<button type="button" onClick="{{ submit }}" style="display: flex; align-items: center; justify-content: center; height: 52px; width: 100%; border: 0; border-radius: 14px; background: #1F2E57; color: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer">تأكيد التسجيل</button>
+</form>
+</sc-if>
+<sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 60px 8px 0">
+<span style="width: 88px; height: 88px; border-radius: 999px; background: #E9EBF3; color: #1F2E57; display: flex; align-items: center; justify-content: center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1F2E57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+<h2 style="margin: 0; font-size: 24px; font-weight: 700">تم تسجيلك!</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5B6275">حجزنا مكانك في جري الصباح المجتمعي يوم السبت ١٩ كانون الأول · ٧:٠٠ ص. ستجد التأكيد في إشعاراتك.</p>
+<div style="display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 12px">
+<a href="NotificationsAr.html?v=202612171259" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; background: #1F2E57; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none">عرض التأكيد</a>
+<a href="EventsAr.html?v=202612171259" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; border: 1px solid #E2DDD1; background: #FFFFFF; color: #141B2D; font-size: 16px; font-weight: 600; text-decoration: none">تصفّح المزيد من الفعاليات</a>
+</div>
+</div>
+</sc-if>
+</main>
+
+</div>
+</template>
+<div id="app"></div>
+<script type="text/plain" id="logic">
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { submitted: false }; }
+  renderVals() {
+    const s = !!this.state.submitted;
+    return { submitted: s, notSubmitted: !s, submit: () => this.setState({ submitted: true }) };
+  }
+}
+</script>
+<script>
+(function(){
+var TPL=document.getElementById('tpl'), APP=document.getElementById('app'), comp;
+function look(scope,path){path=path.trim();if(path==='true')return true;if(path==='false')return false;if(/^-?\d+(\.\d+)?$/.test(path))return +path;
+ var parts=path.split('.'),v=scope;for(var i=0;i<parts.length;i++){if(v==null)return undefined;v=v[parts[i]];}return v;}
+var WHOLE=/^\s*\{\{([^}]+)\}\}\s*$/, ANY=/\{\{([^}]+)\}\}/g;
+function interp(str,scope){return str.replace(ANY,function(_,p){var v=look(scope,p);return v==null?'':String(v);});}
+function walk(node,scope){
+ var kids=Array.prototype.slice.call(node.childNodes);
+ kids.forEach(function(n){
+  if(n.nodeType===3){ if(n.nodeValue.indexOf('{{')>=0) n.nodeValue=interp(n.nodeValue,scope); return; }
+  if(n.nodeType!==1) return;
+  var tag=n.tagName.toLowerCase();
+  if(tag==='sc-for'){
+   var list=look(scope,n.getAttribute('list').replace(/[{}]/g,''))||[], as=n.getAttribute('as')||'item', frag=document.createDocumentFragment();
+   list.forEach(function(it,i){var s=Object.create(scope);s[as]=it;s.$index=i;var holder=document.createElement('div');
+     Array.prototype.forEach.call(n.childNodes,function(c){holder.appendChild(c.cloneNode(true));});walk(holder,s);
+     while(holder.firstChild)frag.appendChild(holder.firstChild);});
+   n.parentNode.replaceChild(frag,n); return; }
+  if(tag==='sc-if'){
+   var ok=look(scope,n.getAttribute('value').replace(/[{}]/g,''));
+   if(ok){walk(n,scope);var f=document.createDocumentFragment();while(n.firstChild)f.appendChild(n.firstChild);n.parentNode.replaceChild(f,n);} else n.parentNode.removeChild(n);
+   return; }
+  Array.prototype.slice.call(n.attributes).forEach(function(a){
+   if(a.value.indexOf('{{')<0) return;
+   var m=a.value.match(WHOLE);
+   if(a.name.indexOf('on')===0){var fn=m&&look(scope,m[1]);n.removeAttribute(a.name);if(typeof fn==='function')n.addEventListener(a.name.slice(2).toLowerCase(),function(e){e.preventDefault();fn(e);});return;}
+   n.setAttribute(a.name, m? (function(v){return v==null?'':String(v);})(look(scope,m[1])) : interp(a.value,scope));
+  });
+  walk(n,scope);
+ });
+}
+function render(){
+ var scrolls=Array.prototype.map.call(APP.querySelectorAll('main'),function(m){return m.scrollTop;});
+ var holder=document.createElement('div'); holder.appendChild(TPL.content.cloneNode(true));
+ walk(holder, comp?comp.renderVals():{});
+ holder.querySelectorAll('[data-src]').forEach(function(i){i.setAttribute('src',i.getAttribute('data-src'));i.removeAttribute('data-src');});
+ APP.innerHTML=''; while(holder.firstChild)APP.appendChild(holder.firstChild);
+ Array.prototype.forEach.call(APP.querySelectorAll('main'),function(m,i){m.scrollTop=scrolls[i]||0;});
+ fit();
+ APP.querySelectorAll('a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();});});
+}
+function fit(){
+ APP.style.visibility='visible';
+ if(document.body.classList.contains('wide'))return;
+ var el=APP.firstElementChild; if(!el)return;
+ if(innerWidth<=520){el.style.transform='';APP.style.width='';APP.style.height='';return;}
+ var W=390,H=844,pad=28, sc=Math.min(1,(innerHeight-pad*2)/H,(innerWidth-pad*2)/W);
+ el.style.transform='scale('+sc+')'; APP.style.width=(W*sc)+'px'; APP.style.height=(H*sc)+'px';
+}
+window.addEventListener('resize',fit);window.addEventListener('pageshow',fit);
+window.DCLogic=function(props){this.props=props||{};this.state={};};
+DCLogic.prototype.setState=function(o){Object.assign(this.state,typeof o==='function'?o(this.state):o);render();};
+DCLogic.prototype.forceUpdate=render;
+var C=new Function('DCLogic', document.getElementById('logic').textContent+';return Component;')(DCLogic);
+comp=new C({}); render();
+})();
+</script>
+</body>
+</html>

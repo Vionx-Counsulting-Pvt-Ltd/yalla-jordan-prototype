@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>يلا الأردن · الإشعارات</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Readex+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F2E57}a:hover{color:#141F3D}
+input,select,textarea,button{font-family:inherit}
+main>*{flex-shrink:0}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+</style>
+
+<style>html,body{height:100%}
+body{margin:0;background:#E8E4DA;display:flex;align-items:center;justify-content:center;min-height:100vh}
+body:not(.wide) #app{flex:none;visibility:hidden}
+body:not(.wide) #app>div{transform-origin:top left;border-radius:48px;box-shadow:0 30px 80px rgba(20,27,45,.25),0 0 0 12px #141B2D}
+@media (max-width:520px){body{display:block;background:#F4F1EA}body:not(.wide) #app{width:auto!important;height:auto!important}body:not(.wide) #app>div{transform:none!important;width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0;box-shadow:none}}
+.wide #app>div{border-radius:16px;box-shadow:0 20px 60px rgba(22,32,27,.15)}
+@media (max-width:1160px){.wide{display:block;overflow:auto}}</style>
+<script>
+(function(){
+ var AR=['Login','Events','EventDetail','Register','Notifications','Supporter','Subscribe','About','Profile','EditProfile','Interests'];
+ var page=(location.pathname.split('/').pop()||'').replace('.html','');
+ function get(){try{return localStorage.getItem('yj-lang')}catch(e){return null}}
+ function set(v){try{localStorage.setItem('yj-lang',v)}catch(e){}}
+ function check(){
+  var q=new URLSearchParams(location.search).get('lang'); if(q)set(q);
+  var isAr=page==='HomeArabic'||/Ar$/.test(page);
+  if(isAr){set('ar');return;}
+  if(get()!=='ar')return;
+  var target=page==='Main'?'HomeArabic':(AR.indexOf(page)>=0?page+'Ar':null);
+  if(target)location.replace(target+'.html'+location.search.replace(/([?&])lang=\w+/,''));
+ }
+ check(); window.addEventListener('pageshow',function(e){if(e.persisted)check();});
+})();
+</script>
+</head>
+<body>
+<template id="tpl">
+
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F1EA; display: flex; flex-direction: column; overflow: hidden; font-family: 'Inter', 'Readex Pro', system-ui, sans-serif; color: #141B2D">
+<main style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 24px; padding: 20px 20px 28px">
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h1 style="margin: 0; font-size: 28px; font-weight: 700">الإشعارات</h1>
+<button type="button" onClick="{{ markAll }}" style="height: 44px; padding: 0 4px; border: 0; background: transparent; color: #1F2E57; font-size: 13px; font-weight: 600; cursor: pointer">{{ markLabel }}</button>
+</header>
+<div role="group" aria-label="أنواع الإشعارات" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -20px; padding: 0 20px">
+<sc-for list="{{ chips }}" as="item" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{ item.pressed }}" onClick="{{ item.pick }}" style="flex: none; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid {{ item.bd }}; background: {{ item.bg }}; color: {{ item.fg }}; font-size: 14px; font-weight: 500; cursor: pointer">{{ item.label }}</button>
+</sc-for>
+</div>
+<sc-if value="{{ show_today }}" hint-placeholder-val="{{ true }}">
+<section style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0 0 4px; font-size: 13px; font-weight: 600; color: #5B6275; text-transform: uppercase; letter-spacing: 0.06em">اليوم</h2>
+<sc-if value="{{ n1.show }}" hint-placeholder-val="{{ true }}">
+<a href="EventDetailAr.html?v=202612171259" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 16px; background: {{ n1.bg }}; text-decoration: none; color: #141B2D">
+<span style="width: 42px; height: 42px; flex: none; border-radius: 12px; background: #E9EBF3; color: #1F2E57; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 15px; font-weight: {{ n1.weight }}; line-height: 1.35">تم تأكيد التسجيل</span>
+<span style="font-size: 13px; line-height: 1.45; color: #5B6275">أنت مسجّل في جري الصباح المجتمعي · السبت ١٩ كانون الأول، ٧:٠٠ ص.</span>
+<span style="font-size: 12px; color: #5B6275">قبل ١٠ دقائق</span>
+</span>
+<span style="width: 9px; flex: none; margin-top: 6px"><sc-if value="{{ n1.unread }}" hint-placeholder-val="{{ true }}"><span aria-label="غير مقروء" style="display: block; width: 9px; height: 9px; border-radius: 999px; background: #8C6A1E"></span></sc-if></span>
+</a>
+</sc-if>
+<sc-if value="{{ n2.show }}" hint-placeholder-val="{{ true }}">
+<a href="EventsAr.html?v=202612171259" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 16px; background: {{ n2.bg }}; text-decoration: none; color: #141B2D">
+<span style="width: 42px; height: 42px; flex: none; border-radius: 12px; background: #F6EEDC; color: #8C6A1E; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 15px; font-weight: {{ n2.weight }}; line-height: 1.35">فعالية جديدة: يوم تنظيف البحر الميت</span>
+<span style="font-size: 13px; line-height: 1.45; color: #5B6275">التسجيل مفتوح الآن. المواصلات من عمّان مشمولة.</span>
+<span style="font-size: 12px; color: #5B6275">قبل ساعتين</span>
+</span>
+<span style="width: 9px; flex: none; margin-top: 6px"><sc-if value="{{ n2.unread }}" hint-placeholder-val="{{ true }}"><span aria-label="غير مقروء" style="display: block; width: 9px; height: 9px; border-radius: 999px; background: #8C6A1E"></span></sc-if></span>
+</a>
+</sc-if>
+</section>
+</sc-if>
+<sc-if value="{{ show_earlier }}" hint-placeholder-val="{{ true }}">
+<section style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0 0 4px; font-size: 13px; font-weight: 600; color: #5B6275; text-transform: uppercase; letter-spacing: 0.06em">سابقاً</h2>
+<sc-if value="{{ n3.show }}" hint-placeholder-val="{{ true }}">
+<a href="HomeArabic.html?v=202612171259" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 16px; background: {{ n3.bg }}; text-decoration: none; color: #141B2D">
+<span style="width: 42px; height: 42px; flex: none; border-radius: 12px; background: #FBF1D3; color: #6B4E00; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 15px; font-weight: {{ n3.weight }}; line-height: 1.35">منشور جديد من يلا الأردن</span>
+<span style="font-size: 13px; line-height: 1.45; color: #5B6275">شاهد صور مشي صحة القلب في جبل عمّان.</span>
+<span style="font-size: 12px; color: #5B6275">أمس</span>
+</span>
+<span style="width: 9px; flex: none; margin-top: 6px"><sc-if value="{{ n3.unread }}" hint-placeholder-val="{{ false }}"><span aria-label="غير مقروء" style="display: block; width: 9px; height: 9px; border-radius: 999px; background: #8C6A1E"></span></sc-if></span>
+</a>
+</sc-if>
+<sc-if value="{{ n4.show }}" hint-placeholder-val="{{ true }}">
+<a href="SupporterAr.html?v=202612171259" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 16px; background: {{ n4.bg }}; text-decoration: none; color: #141B2D">
+<span style="width: 42px; height: 42px; flex: none; border-radius: 12px; background: #E9EBF3; color: #1F2E57; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 15px; font-weight: {{ n4.weight }}; line-height: 1.35">استلمنا طلب الدعم</span>
+<span style="font-size: 13px; line-height: 1.45; color: #5B6275">شكراً لاختيارك الباقة الفضية. سيتواصل معك فريقنا خلال يومي عمل.</span>
+<span style="font-size: 12px; color: #5B6275">الإثنين</span>
+</span>
+<span style="width: 9px; flex: none; margin-top: 6px"><sc-if value="{{ n4.unread }}" hint-placeholder-val="{{ false }}"><span aria-label="غير مقروء" style="display: block; width: 9px; height: 9px; border-radius: 999px; background: #8C6A1E"></span></sc-if></span>
+</a>
+</sc-if>
+<sc-if value="{{ n5.show }}" hint-placeholder-val="{{ true }}">
+<a href="ProfileAr.html?v=202612171259" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 16px; background: {{ n5.bg }}; text-decoration: none; color: #141B2D">
+<span style="width: 42px; height: 42px; flex: none; border-radius: 12px; background: #E8E5DD; color: #5B6275; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 15px; font-weight: {{ n5.weight }}; line-height: 1.35">تم تحديث الحساب</span>
+<span style="font-size: 13px; line-height: 1.45; color: #5B6275">تم حفظ اهتماماتك وتحديث الاقتراحات في الرئيسية.</span>
+<span style="font-size: 12px; color: #5B6275">الإثنين</span>
+</span>
+<span style="width: 9px; flex: none; margin-top: 6px"><sc-if value="{{ n5.unread }}" hint-placeholder-val="{{ false }}"><span aria-label="غير مقروء" style="display: block; width: 9px; height: 9px; border-radius: 999px; background: #8C6A1E"></span></sc-if></span>
+</a>
+</sc-if>
+<sc-if value="{{ n6.show }}" hint-placeholder-val="{{ true }}">
+<a href="EventsAr.html?v=202612171259" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 16px; background: {{ n6.bg }}; text-decoration: none; color: #141B2D">
+<span style="width: 42px; height: 42px; flex: none; border-radius: 12px; background: #F6EEDC; color: #8C6A1E; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 15px; font-weight: {{ n6.weight }}; line-height: 1.35">فعالية جديدة: ورشة الطبخ الصحي</span>
+<span style="font-size: 13px; line-height: 1.45; color: #5B6275">الثلاثاء ٢٢ كانون الأول في قاعة المجتمع، عمّان.</span>
+<span style="font-size: 12px; color: #5B6275">١٢ كانون الأول</span>
+</span>
+<span style="width: 9px; flex: none; margin-top: 6px"><sc-if value="{{ n6.unread }}" hint-placeholder-val="{{ false }}"><span aria-label="غير مقروء" style="display: block; width: 9px; height: 9px; border-radius: 999px; background: #8C6A1E"></span></sc-if></span>
+</a>
+</sc-if>
+</section>
+</sc-if>
+</main>
+<nav aria-label="القائمة الرئيسية" style="flex: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #E2DDD1; padding: 8px 4px 14px">
+<a href="HomeArabic.html?v=202612171259" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px; text-decoration: none; color: #5B6275; font-size: 10.5px; font-weight: 500; white-space: nowrap">
+<span style="position: relative; display: flex; width: 48px; height: 30px; border-radius: 999px; align-items: center; justify-content: center; "><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span>الرئيسية</a>
+<a href="EventsAr.html?v=202612171259" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px; text-decoration: none; color: #5B6275; font-size: 10.5px; font-weight: 500; white-space: nowrap">
+<span style="position: relative; display: flex; width: 48px; height: 30px; border-radius: 999px; align-items: center; justify-content: center; "><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>الفعاليات</a>
+<a href="NotificationsAr.html?v=202612171259" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px; text-decoration: none; color: #1F2E57; font-size: 10.5px; font-weight: 600; white-space: nowrap">
+<span style="position: relative; display: flex; width: 48px; height: 30px; border-radius: 999px; align-items: center; justify-content: center; background: #E9EBF3;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>الإشعارات</a>
+<a href="SupporterAr.html?v=202612171259" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px; text-decoration: none; color: #5B6275; font-size: 10.5px; font-weight: 500; white-space: nowrap">
+<span style="position: relative; display: flex; width: 48px; height: 30px; border-radius: 999px; align-items: center; justify-content: center; "><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>الداعمون</a>
+<a href="AboutAr.html?v=202612171259" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px; text-decoration: none; color: #5B6275; font-size: 10.5px; font-weight: 500; white-space: nowrap">
+<span style="position: relative; display: flex; width: 48px; height: 30px; border-radius: 999px; align-items: center; justify-content: center; "><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></span>من نحن</a>
+<a href="ProfileAr.html?v=202612171259" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px; text-decoration: none; color: #5B6275; font-size: 10.5px; font-weight: 500; white-space: nowrap">
+<span style="position: relative; display: flex; width: 48px; height: 30px; border-radius: 999px; align-items: center; justify-content: center; "><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>حسابي</a>
+</nav>
+</div>
+</template>
+<div id="app"></div>
+<script type="text/plain" id="logic">
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { cat: 'الكل', read: false }; }
+  renderVals() {
+    const cur = this.state.cat || 'الكل';
+    const chip = (label) => {
+      const on = cur === label;
+      return { label, pressed: on ? 'true' : 'false', bg: on ? '#1F2E57' : '#FFFFFF', fg: on ? '#FFFFFF' : '#141B2D', bd: on ? '#1F2E57' : '#E2DDD1', pick: () => this.setState({ cat: label }) };
+    };
+    const meta = {"n1": {"cat": "الفعاليات", "unread": true, "grp": "today"}, "n2": {"cat": "الفعاليات", "unread": true, "grp": "today"}, "n3": {"cat": "المنشورات", "unread": false, "grp": "earlier"}, "n4": {"cat": "الحساب", "unread": false, "grp": "earlier"}, "n5": {"cat": "الحساب", "unread": false, "grp": "earlier"}, "n6": {"cat": "الفعاليات", "unread": false, "grp": "earlier"}};
+    const out = { chips: ['الكل', 'الفعاليات', 'المنشورات', 'الحساب'].map(chip), show_today: false, show_earlier: false };
+    let unreadCount = 0;
+    Object.keys(meta).forEach((id) => {
+      const m = meta[id];
+      const unread = m.unread && !this.state.read;
+      const show = cur === 'الكل' || m.cat === cur;
+      if (unread) unreadCount++;
+      if (show) out['show_' + m.grp] = true;
+      out[id] = { show, unread, bg: unread ? '#FFFFFF' : 'transparent', weight: unread ? 600 : 500 };
+    });
+    out.markAll = () => this.setState({ read: true });
+    out.markLabel = unreadCount ? 'تحديد الكل كمقروء' : 'لا جديد';
+    return out;
+  }
+}
+</script>
+<script>
+(function(){
+var TPL=document.getElementById('tpl'), APP=document.getElementById('app'), comp;
+function look(scope,path){path=path.trim();if(path==='true')return true;if(path==='false')return false;if(/^-?\d+(\.\d+)?$/.test(path))return +path;
+ var parts=path.split('.'),v=scope;for(var i=0;i<parts.length;i++){if(v==null)return undefined;v=v[parts[i]];}return v;}
+var WHOLE=/^\s*\{\{([^}]+)\}\}\s*$/, ANY=/\{\{([^}]+)\}\}/g;
+function interp(str,scope){return str.replace(ANY,function(_,p){var v=look(scope,p);return v==null?'':String(v);});}
+function walk(node,scope){
+ var kids=Array.prototype.slice.call(node.childNodes);
+ kids.forEach(function(n){
+  if(n.nodeType===3){ if(n.nodeValue.indexOf('{{')>=0) n.nodeValue=interp(n.nodeValue,scope); return; }
+  if(n.nodeType!==1) return;
+  var tag=n.tagName.toLowerCase();
+  if(tag==='sc-for'){
+   var list=look(scope,n.getAttribute('list').replace(/[{}]/g,''))||[], as=n.getAttribute('as')||'item', frag=document.createDocumentFragment();
+   list.forEach(function(it,i){var s=Object.create(scope);s[as]=it;s.$index=i;var holder=document.createElement('div');
+     Array.prototype.forEach.call(n.childNodes,function(c){holder.appendChild(c.cloneNode(true));});walk(holder,s);
+     while(holder.firstChild)frag.appendChild(holder.firstChild);});
+   n.parentNode.replaceChild(frag,n); return; }
+  if(tag==='sc-if'){
+   var ok=look(scope,n.getAttribute('value').replace(/[{}]/g,''));
+   if(ok){walk(n,scope);var f=document.createDocumentFragment();while(n.firstChild)f.appendChild(n.firstChild);n.parentNode.replaceChild(f,n);} else n.parentNode.removeChild(n);
+   return; }
+  Array.prototype.slice.call(n.attributes).forEach(function(a){
+   if(a.value.indexOf('{{')<0) return;
+   var m=a.value.match(WHOLE);
+   if(a.name.indexOf('on')===0){var fn=m&&look(scope,m[1]);n.removeAttribute(a.name);if(typeof fn==='function')n.addEventListener(a.name.slice(2).toLowerCase(),function(e){e.preventDefault();fn(e);});return;}
+   n.setAttribute(a.name, m? (function(v){return v==null?'':String(v);})(look(scope,m[1])) : interp(a.value,scope));
+  });
+  walk(n,scope);
+ });
+}
+function render(){
+ var scrolls=Array.prototype.map.call(APP.querySelectorAll('main'),function(m){return m.scrollTop;});
+ var holder=document.createElement('div'); holder.appendChild(TPL.content.cloneNode(true));
+ walk(holder, comp?comp.renderVals():{});
+ holder.querySelectorAll('[data-src]').forEach(function(i){i.setAttribute('src',i.getAttribute('data-src'));i.removeAttribute('data-src');});
+ APP.innerHTML=''; while(holder.firstChild)APP.appendChild(holder.firstChild);
+ Array.prototype.forEach.call(APP.querySelectorAll('main'),function(m,i){m.scrollTop=scrolls[i]||0;});
+ fit();
+ APP.querySelectorAll('a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();});});
+}
+function fit(){
+ APP.style.visibility='visible';
+ if(document.body.classList.contains('wide'))return;
+ var el=APP.firstElementChild; if(!el)return;
+ if(innerWidth<=520){el.style.transform='';APP.style.width='';APP.style.height='';return;}
+ var W=390,H=844,pad=28, sc=Math.min(1,(innerHeight-pad*2)/H,(innerWidth-pad*2)/W);
+ el.style.transform='scale('+sc+')'; APP.style.width=(W*sc)+'px'; APP.style.height=(H*sc)+'px';
+}
+window.addEventListener('resize',fit);window.addEventListener('pageshow',fit);
+window.DCLogic=function(props){this.props=props||{};this.state={};};
+DCLogic.prototype.setState=function(o){Object.assign(this.state,typeof o==='function'?o(this.state):o);render();};
+DCLogic.prototype.forceUpdate=render;
+var C=new Function('DCLogic', document.getElementById('logic').textContent+';return Component;')(DCLogic);
+comp=new C({}); render();
+})();
+</script>
+</body>
+</html>

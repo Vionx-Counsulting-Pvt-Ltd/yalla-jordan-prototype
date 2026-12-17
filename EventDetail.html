@@ -24,23 +24,19 @@ body:not(.wide) #app>div{transform-origin:top left;border-radius:48px;box-shadow
 @media (max-width:1160px){.wide{display:block;overflow:auto}}</style>
 <script>
 (function(){
+ var AR=['Login','Events','EventDetail','Register','Notifications','Supporter','Subscribe','About','Profile','EditProfile','Interests'];
  var page=(location.pathname.split('/').pop()||'').replace('.html','');
  function get(){try{return localStorage.getItem('yj-lang')}catch(e){return null}}
  function set(v){try{localStorage.setItem('yj-lang',v)}catch(e){}}
  function check(){
   var q=new URLSearchParams(location.search).get('lang'); if(q)set(q);
-  if(page==='HomeArabic')set('ar');
-  if(page==='Main'&&get()==='ar') location.replace('HomeArabic.html'+location.search.replace(/([?&])lang=\w+/,''));
+  var isAr=page==='HomeArabic'||/Ar$/.test(page);
+  if(isAr){set('ar');return;}
+  if(get()!=='ar')return;
+  var target=page==='Main'?'HomeArabic':(AR.indexOf(page)>=0?page+'Ar':null);
+  if(target)location.replace(target+'.html'+location.search.replace(/([?&])lang=\w+/,''));
  }
  check(); window.addEventListener('pageshow',function(e){if(e.persisted)check();});
- window.yjLang=function(root){
-  if(get()!=='ar')return;
-  root.querySelectorAll('a[href^="HomeArabic.html"]').forEach(function(a){
-   if(a.textContent.indexOf('Language')<0)return;
-   a.setAttribute('href','Main.html?v=202612171253&lang=en');
-   a.querySelectorAll('span,div').forEach(function(el){if(el.children.length===0&&el.textContent.trim()==='English')el.textContent='العربية';});
-  });
- };
 })();
 </script>
 </head>
@@ -52,7 +48,7 @@ body:not(.wide) #app>div{transform-origin:top left;border-radius:48px;box-shadow
 <div style="position: relative; flex: none">
 <img src="images/run.jpg" alt="Community Morning Run" style="width: 100%; height: 300px; object-fit: cover; display: block; background: #E7E2D6">
 <div style="position: absolute; left: 16px; right: 16px; top: 16px; display: flex; justify-content: space-between">
-<a href="Events.html?v=202612171253" aria-label="Back" style="position: relative; width: 44px; height: 44px; flex: none; border-radius: 999px; border: 1px solid #E2DDD1; background: #FFFFFF; color: #141B2D; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
+<a href="Events.html?v=202612171259" aria-label="Back" style="position: relative; width: 44px; height: 44px; flex: none; border-radius: 999px; border: 1px solid #E2DDD1; background: #FFFFFF; color: #141B2D; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
 <button type="button" aria-label="Share event" style="position: relative; width: 44px; height: 44px; flex: none; border-radius: 999px; border: 1px solid #E2DDD1; background: #FFFFFF; color: #141B2D; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
 </div>
 </div>
@@ -74,7 +70,7 @@ body:not(.wide) #app>div{transform-origin:top left;border-radius:48px;box-shadow
 </main>
 <div style="flex: none; display: flex; align-items: center; gap: 16px; padding: 14px 20px 22px; background: #FFFFFF; border-top: 1px solid #E2DDD1">
 <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #5B6275">Entry</span><span style="font-size: 18px; font-weight: 700">Free</span></span>
-<a href="Register.html?v=202612171253" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; background: #1F2E57; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none">Register now</a>
+<a href="Register.html?v=202612171259" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; background: #1F2E57; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none">Register now</a>
 </div>
 </div>
 </template>
@@ -125,7 +121,6 @@ function render(){
  holder.querySelectorAll('[data-src]').forEach(function(i){i.setAttribute('src',i.getAttribute('data-src'));i.removeAttribute('data-src');});
  APP.innerHTML=''; while(holder.firstChild)APP.appendChild(holder.firstChild);
  Array.prototype.forEach.call(APP.querySelectorAll('main'),function(m,i){m.scrollTop=scrolls[i]||0;});
- if(window.yjLang)yjLang(APP);
  fit();
  APP.querySelectorAll('a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();});});
 }
