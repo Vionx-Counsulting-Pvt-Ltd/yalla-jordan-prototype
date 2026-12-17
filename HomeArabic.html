@@ -22,6 +22,27 @@ body:not(.wide) #app>div{transform-origin:top left;border-radius:48px;box-shadow
 @media (max-width:520px){body{display:block;background:#F4F1EA}body:not(.wide) #app{width:auto!important;height:auto!important}body:not(.wide) #app>div{transform:none!important;width:100vw!important;height:100vh!important;height:100dvh!important;border-radius:0;box-shadow:none}}
 .wide #app>div{border-radius:16px;box-shadow:0 20px 60px rgba(22,32,27,.15)}
 @media (max-width:1160px){.wide{display:block;overflow:auto}}</style>
+<script>
+(function(){
+ var page=(location.pathname.split('/').pop()||'').replace('.html','');
+ function get(){try{return localStorage.getItem('yj-lang')}catch(e){return null}}
+ function set(v){try{localStorage.setItem('yj-lang',v)}catch(e){}}
+ function check(){
+  var q=new URLSearchParams(location.search).get('lang'); if(q)set(q);
+  if(page==='HomeArabic')set('ar');
+  if(page==='Main'&&get()==='ar') location.replace('HomeArabic.html'+location.search.replace(/([?&])lang=\w+/,''));
+ }
+ check(); window.addEventListener('pageshow',function(e){if(e.persisted)check();});
+ window.yjLang=function(root){
+  if(get()!=='ar')return;
+  root.querySelectorAll('a[href^="HomeArabic.html"]').forEach(function(a){
+   if(a.textContent.indexOf('Language')<0)return;
+   a.setAttribute('href','Main.html?v=202612171253&lang=en');
+   a.querySelectorAll('span,div').forEach(function(el){if(el.children.length===0&&el.textContent.trim()==='English')el.textContent='العربية';});
+  });
+ };
+})();
+</script>
 </head>
 <body>
 <template id="tpl">
@@ -31,8 +52,8 @@ body:not(.wide) #app>div{transform-origin:top left;border-radius:48px;box-shadow
 <header style="display: flex; align-items: center; gap: 12px">
 <div data-picture-slot="contain" style="width: 44px; height: 44px; flex: none; border-radius: 12px; background: #E7E2D6; color: #5B6275; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500">الشعار</div>
 <span style="flex: 1; font-size: 18px; font-weight: 700; color: #1F2E57">يلا الأردن</span>
-<a href="Main.html?v=202612161546" aria-label="Switch to English" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #E2DDD1; background: #FFFFFF; color: #141B2D; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; text-decoration: none">EN</a>
-<a href="Notifications.html?v=202612161546" aria-label="الإشعارات" style="position: relative; width: 44px; height: 44px; flex: none; border-radius: 999px; border: 1px solid #E2DDD1; background: #FFFFFF; color: #141B2D; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span style="position: absolute; top: 9px; left: 10px; width: 9px; height: 9px; border-radius: 999px; background: #8C6A1E; border: 2px solid #FFFFFF"></span></a>
+<a href="Main.html?v=202612171253&amp;lang=en" aria-label="Switch to English" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #E2DDD1; background: #FFFFFF; color: #141B2D; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; text-decoration: none">EN</a>
+<a href="Notifications.html?v=202612171253" aria-label="الإشعارات" style="position: relative; width: 44px; height: 44px; flex: none; border-radius: 999px; border: 1px solid #E2DDD1; background: #FFFFFF; color: #141B2D; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span style="position: absolute; top: 9px; left: 10px; width: 9px; height: 9px; border-radius: 999px; background: #8C6A1E; border: 2px solid #FFFFFF"></span></a>
 </header>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <h1 style="margin: 0; font-size: 28px; font-weight: 700; line-height: 1.3">أهلاً، لينا</h1>
@@ -59,12 +80,12 @@ body:not(.wide) #app>div{transform-origin:top left;border-radius:48px;box-shadow
 </div>
 </section>
 <section style="display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><h2 style="margin: 0; font-size: 18px; font-weight: 600">مقترحة لك</h2><a href="Events.html?v=202612161546" style="font-size: 13px; font-weight: 600; color: #1F2E57; text-decoration: none; padding: 6px 0">كل الفعاليات</a></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><h2 style="margin: 0; font-size: 18px; font-weight: 600">مقترحة لك</h2><a href="Events.html?v=202612171253" style="font-size: 13px; font-weight: 600; color: #1F2E57; text-decoration: none; padding: 6px 0">كل الفعاليات</a></div>
 <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #E9EBF3; border-radius: 14px; font-size: 13px; color: #141F3D">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg><span style="flex: 1">بناءً على اهتماماتك: رياضة، صحة، تعليم</span>
-<a href="Interests.html?v=202612161546" style="font-weight: 600; color: #141F3D">تعديل</a>
+<a href="Interests.html?v=202612171253" style="font-weight: 600; color: #141F3D">تعديل</a>
 </div>
-<a href="EventDetail.html?v=202612161546" style="display: flex; gap: 14px; align-items: center; padding: 12px; background: #FFFFFF; border: 1px solid #E2DDD1; border-radius: 18px; text-decoration: none; color: #141B2D">
+<a href="EventDetail.html?v=202612171253" style="display: flex; gap: 14px; align-items: center; padding: 12px; background: #FFFFFF; border: 1px solid #E2DDD1; border-radius: 18px; text-decoration: none; color: #141B2D">
 <img src="images/run.jpg" alt="" style="width: 76px; height: 76px; flex: none; border-radius: 12px; object-fit: cover; display: block; background: #E7E2D6">
 <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
 <span style="align-self: flex-start; font-size: 11px; font-weight: 600; color: #1F2E57; background: #E9EBF3; padding: 3px 9px; border-radius: 999px">رياضة</span>
@@ -72,7 +93,7 @@ body:not(.wide) #app>div{transform-origin:top left;border-radius:48px;box-shadow
 <span style="display: flex; gap: 6px; align-items: center; font-size: 12px; color: #5B6275"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>السبت ١٩ كانون الأول · ٧:٠٠ ص</span>
 </div>
 <span style="color: #5B6275; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></span>
-</a><a href="EventDetail.html?v=202612161546" style="display: flex; gap: 14px; align-items: center; padding: 12px; background: #FFFFFF; border: 1px solid #E2DDD1; border-radius: 18px; text-decoration: none; color: #141B2D">
+</a><a href="EventDetail.html?v=202612171253" style="display: flex; gap: 14px; align-items: center; padding: 12px; background: #FFFFFF; border: 1px solid #E2DDD1; border-radius: 18px; text-decoration: none; color: #141B2D">
 <img src="images/cook.jpg" alt="" style="width: 76px; height: 76px; flex: none; border-radius: 12px; object-fit: cover; display: block; background: #E7E2D6">
 <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
 <span style="align-self: flex-start; font-size: 11px; font-weight: 600; color: #1F2E57; background: #E9EBF3; padding: 3px 9px; border-radius: 999px">صحة</span>
@@ -80,7 +101,7 @@ body:not(.wide) #app>div{transform-origin:top left;border-radius:48px;box-shadow
 <span style="display: flex; gap: 6px; align-items: center; font-size: 12px; color: #5B6275"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>الثلاثاء ٢٢ كانون الأول · ٥:٠٠ م</span>
 </div>
 <span style="color: #5B6275; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></span>
-</a><a href="EventDetail.html?v=202612161546" style="display: flex; gap: 14px; align-items: center; padding: 12px; background: #FFFFFF; border: 1px solid #E2DDD1; border-radius: 18px; text-decoration: none; color: #141B2D">
+</a><a href="EventDetail.html?v=202612171253" style="display: flex; gap: 14px; align-items: center; padding: 12px; background: #FFFFFF; border: 1px solid #E2DDD1; border-radius: 18px; text-decoration: none; color: #141B2D">
 <img src="images/read.jpg" alt="" style="width: 76px; height: 76px; flex: none; border-radius: 12px; object-fit: cover; display: block; background: #E7E2D6">
 <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
 <span style="align-self: flex-start; font-size: 11px; font-weight: 600; color: #1F2E57; background: #E9EBF3; padding: 3px 9px; border-radius: 999px">تعليم</span>
@@ -92,17 +113,17 @@ body:not(.wide) #app>div{transform-origin:top left;border-radius:48px;box-shadow
 </section>
 </main>
 <nav aria-label="Main" style="flex: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #E2DDD1; padding: 8px 4px 14px">
-<a href="HomeArabic.html?v=202612161546" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px; text-decoration: none; color: #1F2E57; font-size: 10.5px; font-weight: 600; white-space: nowrap">
+<a href="HomeArabic.html?v=202612171253" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px; text-decoration: none; color: #1F2E57; font-size: 10.5px; font-weight: 600; white-space: nowrap">
 <span style="position: relative; display: flex; width: 48px; height: 30px; border-radius: 999px; align-items: center; justify-content: center; background: #E9EBF3;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span>الرئيسية</a>
-<a href="Events.html?v=202612161546" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px; text-decoration: none; color: #5B6275; font-size: 10.5px; font-weight: 500; white-space: nowrap">
+<a href="Events.html?v=202612171253" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px; text-decoration: none; color: #5B6275; font-size: 10.5px; font-weight: 500; white-space: nowrap">
 <span style="position: relative; display: flex; width: 48px; height: 30px; border-radius: 999px; align-items: center; justify-content: center; "><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>الفعاليات</a>
-<a href="Notifications.html?v=202612161546" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px; text-decoration: none; color: #5B6275; font-size: 10.5px; font-weight: 500; white-space: nowrap">
+<a href="Notifications.html?v=202612171253" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px; text-decoration: none; color: #5B6275; font-size: 10.5px; font-weight: 500; white-space: nowrap">
 <span style="position: relative; display: flex; width: 48px; height: 30px; border-radius: 999px; align-items: center; justify-content: center; "><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span style="position: absolute; top: 3px; right: 10px; width: 8px; height: 8px; border-radius: 999px; background: #8C6A1E; border: 2px solid #FFFFFF"></span></span>الإشعارات</a>
-<a href="Supporter.html?v=202612161546" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px; text-decoration: none; color: #5B6275; font-size: 10.5px; font-weight: 500; white-space: nowrap">
+<a href="Supporter.html?v=202612171253" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px; text-decoration: none; color: #5B6275; font-size: 10.5px; font-weight: 500; white-space: nowrap">
 <span style="position: relative; display: flex; width: 48px; height: 30px; border-radius: 999px; align-items: center; justify-content: center; "><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>الداعمون</a>
-<a href="About.html?v=202612161546" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px; text-decoration: none; color: #5B6275; font-size: 10.5px; font-weight: 500; white-space: nowrap">
+<a href="About.html?v=202612171253" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px; text-decoration: none; color: #5B6275; font-size: 10.5px; font-weight: 500; white-space: nowrap">
 <span style="position: relative; display: flex; width: 48px; height: 30px; border-radius: 999px; align-items: center; justify-content: center; "><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></span>من نحن</a>
-<a href="Profile.html?v=202612161546" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px; text-decoration: none; color: #5B6275; font-size: 10.5px; font-weight: 500; white-space: nowrap">
+<a href="Profile.html?v=202612171253" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px; text-decoration: none; color: #5B6275; font-size: 10.5px; font-weight: 500; white-space: nowrap">
 <span style="position: relative; display: flex; width: 48px; height: 30px; border-radius: 999px; align-items: center; justify-content: center; "><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>حسابي</a>
 </nav>
 </div>
@@ -154,6 +175,7 @@ function render(){
  holder.querySelectorAll('[data-src]').forEach(function(i){i.setAttribute('src',i.getAttribute('data-src'));i.removeAttribute('data-src');});
  APP.innerHTML=''; while(holder.firstChild)APP.appendChild(holder.firstChild);
  Array.prototype.forEach.call(APP.querySelectorAll('main'),function(m,i){m.scrollTop=scrolls[i]||0;});
+ if(window.yjLang)yjLang(APP);
  fit();
  APP.querySelectorAll('a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();});});
 }
